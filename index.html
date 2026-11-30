@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An emergency briefing and a cryogenic pipe puzzle at the Mince Pie Archive.">
+  <meta name="theme-color" content="#151e22">
+  <title>Nuclear Pie Disaster</title>
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="vault.css">
+  <script src="vault.js" defer></script>
+</head>
+<body>
+  <div class="archive">
+    <header class="archive-header">
+      <div class="archive-brand">
+        <span class="archive-mark" aria-hidden="true"><i></i></span>
+        <span>Mince Pie Archive <small>Cryogenic vault</small></span>
+      </div>
+      <div class="catalogue-status"><i aria-hidden="true"></i> Catalogue offline <span>04:17</span></div>
+    </header>
+
+    <main class="vault-door">
+      <div class="bolt bolt-top-left" aria-hidden="true"></div>
+      <div class="bolt bolt-top-right" aria-hidden="true"></div>
+      <div class="bolt bolt-bottom-left" aria-hidden="true"></div>
+      <div class="bolt bolt-bottom-right" aria-hidden="true"></div>
+      <div class="door-track" aria-hidden="true"></div>
+
+      <section class="paper briefing" id="briefing" aria-labelledby="briefing-title">
+        <div class="paper-trim">
+          <span class="document-label">Emergency briefing</span>
+          <span class="document-location">Vault copy <span aria-hidden="true">/</span> 04:17</span>
+        </div>
+        <div class="briefing-grid">
+          <div class="briefing-story">
+            <h1 id="briefing-title" tabindex="-1">Nuclear Pie <em>Disaster</em></h1>
+            <p>The catalogue went offline at 04:17. The cryogenic vault stopped cooling a few minutes later. By the time you got the door open, a seventeenth-century beef mince pie had begun to sweat.</p>
+            <p>You’re the duty archivist. The pump is still running, but coolant isn’t reaching the racks. Rotate the pipe sections to reconnect them. If a pie is thawing faster than you can restore cooling, move it to the backup freezer. There are two spaces left.</p>
+          </div>
+          <figure class="specimen-plate">
+            <div class="plate-image">
+              <span class="plate-corner top-left" aria-hidden="true"></span><span class="plate-corner top-right" aria-hidden="true"></span>
+              <span class="plate-corner bottom-left" aria-hidden="true"></span><span class="plate-corner bottom-right" aria-hidden="true"></span>
+              <img src="assets/vault-specimen.webp" width="768" height="768" alt="An etched illustration of a star-topped mince pie thawing on a cryogenic shelf.">
+            </div>
+            <figcaption><strong>Specimen A-17</strong><span>Beef mince, c. 1670</span></figcaption>
+          </figure>
+          <aside class="head-note">
+            <p>The Head Archivist has left a note. <q>The coronation parchment is upstairs and quite safe. The pies are your department.</q></p>
+          </aside>
+        </div>
+        <div class="briefing-instructions">
+          <div class="instruction">
+            <span class="tool-icon pipe-icon" aria-hidden="true"><i></i></span>
+            <div><h2>Repair a pipe</h2><p>Select a pipe tile to rotate it. A connected rack stops warming.</p></div>
+          </div>
+          <div class="instruction">
+            <span class="tool-icon pie-icon" aria-hidden="true"><i></i></span>
+            <div><h2>Transfer a pie</h2><p>Select a specimen and move it to the backup freezer. Each pie takes one slot.</p></div>
+          </div>
+        </div>
+        <div class="briefing-actions">
+          <button class="button primary" id="open-vault"><span class="door-icon" aria-hidden="true"></span>Open the vault</button>
+        </div>
+      </section>
+
+      <section class="paper shift" id="vault" aria-labelledby="vault-title" hidden>
+        <div class="paper-trim">
+          <span class="document-label">Cryogenic vault</span>
+          <button class="text-button" id="back-to-briefing">Back to briefing</button>
+          <span class="document-location" id="shift-in-progress" hidden>Shift 01 in progress</span>
+        </div>
+        <div class="shift-heading">
+          <div><h1 id="vault-title" tabindex="-1">First shift</h1><p id="shift-instructions">Inspect the racks and check the backup freezer. The shift clock starts when you’re ready.</p></div>
+          <div class="shift-controls">
+            <div class="shift-clock"><span>Time remaining</span><output id="clock" aria-live="off">01:10</output></div>
+            <button class="button primary" id="start-shift">Start shift</button>
+          </div>
+        </div>
+        <div class="shift-layout">
+          <section class="system-panel" aria-labelledby="pipes-title">
+            <div class="panel-heading">
+              <span class="tool-icon pipe-icon" aria-hidden="true"><i></i></span>
+              <div><h2 id="pipes-title">Repair a pipe</h2><p id="pipe-guide">Select a pipe tile to rotate it clockwise.</p></div>
+            </div>
+            <div class="panel-content">
+              <div class="schematic-key"><span><i></i> Coolant flowing</span><span id="cooling-count">0 of 4 racks cooling</span></div>
+              <div class="pipe-board" id="pipe-board" aria-label="Coolant pipe schematic" aria-describedby="pipe-guide"></div>
+              <div class="schematic-caption">Coolant pump at left. Racks A–D at right.</div>
+            </div>
+          </section>
+
+          <section class="system-panel transfer-panel" aria-labelledby="specimens-title">
+            <div class="panel-heading">
+              <span class="tool-icon pie-icon" aria-hidden="true"><i></i></span>
+              <div><h2 id="specimens-title">Transfer a pie</h2><p id="specimen-guide">Select a specimen, then transfer it to the freezer.</p></div>
+            </div>
+            <ul class="specimens" id="specimens"></ul>
+            <div class="freezer">
+              <div class="freezer-heading"><h3>Backup freezer</h3><span id="freezer-capacity">2 of 2 slots free</span></div>
+              <div class="freezer-slots" id="freezer-slots"><span>Empty slot</span><span>Empty slot</span></div>
+              <button class="button secondary" id="transfer-pie" aria-disabled="true">Transfer selected pie</button>
+            </div>
+          </section>
+        </div>
+        <div class="shift-message" id="shift-message" role="status" hidden></div>
+      </section>
+
+      <section class="paper report" id="report" aria-labelledby="report-title" hidden>
+        <div class="paper-trim">
+          <span class="document-label">Incident record</span>
+          <span class="document-location">Shift 01 <span aria-hidden="true">/</span> Filed</span>
+        </div>
+        <h1 id="report-title" tabindex="-1">Incident report</h1>
+        <p class="report-intro">The shift is closed. The coronation parchment is still quite safe. The pies have been accounted for below.</p>
+        <dl class="report-totals" id="report-totals"></dl>
+        <section class="appeal" aria-labelledby="appeal-title">
+          <h2 id="appeal-title">Public appeal for replacements</h2>
+          <p id="appeal-copy"></p>
+          <ul class="appeal-list" id="appeal-list"></ul>
+          <p class="appeal-handoff">The Head Archivist will see donors upstairs. Please direct all pies to the donations queue.</p>
+        </section>
+        <div class="report-actions">
+          <button class="button primary" id="reopen-vault"><span class="door-icon" aria-hidden="true"></span>Reopen the vault</button>
+          <button class="text-button" id="read-briefing">Read the briefing</button>
+        </div>
+      </section>
+
+      <footer class="door-footer"><span>Cryogenic storage</span><span>Authorised staff only</span></footer>
+    </main>
+  </div>
+</body>
+</html>
